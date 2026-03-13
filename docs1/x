@@ -1,0 +1,25 @@
+# Product Requirements Document (PRD): CSS-Forge
+
+## 1. Overview
+CSS-Forge is a full-stack platform designed for developers to discover, share, upvote, and collect UI components built purely with HTML and Tailwind CSS v4. 
+
+## 2. Architecture & Tech Stack
+The project is structured as a tightly integrated monorepo to separate frontend logic, backend routing, and database schemas while sharing types.
+* **Workspace Manager:** Turborepo (using `pnpm` workspaces).
+* **Frontend (`apps/web`):** Next.js (App Router), React, Tailwind CSS v4.
+* **Backend (`apps/api`):** Hono (Edge-compatible, lightweight routing).
+* **Database (`packages/db`):** Neon (Serverless Postgres) with Drizzle ORM.
+* **Shared UI (`packages/ui`):** Reusable React components.
+
+## 3. Core Features
+1.  **Component Gallery:** A masonry or grid layout displaying live previews of HTML/CSS components.
+2.  **Interaction:** Users can click a "Copy Code" button to instantly copy the HTML/Tailwind markup.
+3.  **Authentication:** Secure user login (creators vs. consumers).
+4.  **Engagement Engine:** An upvote mechanism tied to user accounts to rank popular components.
+5.  **Personal Collections:** Users can save/bookmark components into personal folders or collections.
+6.  **Submission Portal:** An authenticated route where creators can paste HTML/Tailwind code to generate a new component card on the platform.
+
+## 4. Future Scope
+* Dark/Light mode toggles for live previews.
+* Categorization tags (e.g., "Navbars", "Buttons", "Cards").
+* Sorting mechanisms (Most upvoted, newest, trending).
